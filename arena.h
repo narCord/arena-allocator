@@ -10,5 +10,7 @@ struct Arena{
 };
 
 Arena init_arena(int capacity);
-void* arena_alloc(Arena *a, size_t size);
+void* arena_alloc(Arena *a, size_t size, size_t align);
 void  arena_destroy(Arena *a);
+
+int next_power_of_two(int n);
