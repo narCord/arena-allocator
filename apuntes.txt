@@ -1,4 +1,0 @@
-(n & ~7) siempre devuelve el anterior multiplo de 8 al n, 
-el operador ~ cambia los bits del numero a su derecha (1111 1000 se volveria 0000 0111)
-el operador & es un AND de bits
-
