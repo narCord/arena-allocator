@@ -16,10 +16,11 @@ struct Arena{
     size_t offset;
 };
 
-Arena init_arena(int capacity);
-void* arena_alloc(Arena *a, size_t size, size_t align);
-void  arena_destroy(Arena *a);
-
-int next_power_of_two(int n);
+Arena   init_arena(int capacity);
+void*   arena_alloc(Arena *a, size_t size, size_t align);
+void    arena_reset(Arena *a);
+size_t  arena_mark(Arena *a);
+void    arena_restore(Arena *a, size_t mark);
+void    arena_destroy(Arena *a);
 
 #endif
