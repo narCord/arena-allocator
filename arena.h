@@ -1,3 +1,10 @@
+#ifndef _ALIB_
+#define _ALIB_
+
+/*
+ * Arena implementation in C
+ */
+
 #include <stdio.h>
 #include <stdint.h>
 
@@ -14,3 +21,5 @@ void* arena_alloc(Arena *a, size_t size, size_t align);
 void  arena_destroy(Arena *a);
 
 int next_power_of_two(int n);
+
+#endif

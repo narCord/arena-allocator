@@ -1,5 +1,5 @@
 CC = gcc
-CC_FLAGS = -Wall -Werror -MMD -MP
+CC_FLAGS = -std=c23 -Wall -Wextra -Werror -MMD -MP -g
 
 EXEC = arena
 SOURCES = $(wildcard *.c)
