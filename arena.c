@@ -1,11 +1,13 @@
+#include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/types.h>
 
 #include "arena.h"
+
+#define ARENA_PATTERN_FOR_RESET 0xDE
 
 /*
  * Initializes an Arena struct with the specified capacity
@@ -57,10 +59,19 @@ void* arena_alloc (Arena *a, size_t size, size_t align){
  * all memory to a pattern if flag is set
  */
 void arena_reset(Arena *a){
+    arena_restore(a, 0);
+}
+
+size_t arena_mark(Arena *a){
+    return a->offset;
+}
+
+void arena_restore(Arena *a, size_t mark){
+    assert(mark <= a->offset);
     #ifdef ARENA_RESET_WITH_PATTERN
-        memset(a->memory, 0xDEDE0, a->offset);
+        memset(a->memory + mark, ARENA_PATTERN_FOR_RESET, a->offset - mark);
     #endif
-    a->offset = 0;
+    a->offset = mark;
 }
 
 /*
