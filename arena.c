@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 
 #include "arena.h"
 
@@ -13,12 +14,17 @@
  * Initializes an Arena struct with the specified capacity
  * capacity should be a power of 2
  */
-Arena init_arena(int capacity){
+Arena init_arena(size_t capacity){
     Arena a;
-    
-    a.memory = malloc(capacity);
-    // Checks if malloc fails
-    a.capacity = a.memory ? capacity : 0;
+
+    a.memory = mmap(NULL, capacity, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    // Checks if mmap fails
+    if (a.memory != MAP_FAILED){
+        a.capacity = capacity;
+    } else{
+        a.memory = NULL;
+        a.capacity = 0;
+    }
     a.offset = 0;
 
     return a;
@@ -79,7 +85,7 @@ void arena_restore(Arena *a, size_t mark){
  * every value to 0 / NULL
  */
 void arena_destroy(Arena *a){
-    free(a->memory);
+    if (a->memory != NULL) munmap(a->memory, a->capacity);
     a->memory = NULL;
     a->capacity = 0;
     a->offset = 0;
